@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fast Track × Innovenna</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #4CBFB0;
+    --coral: #EE6D64;
+    --black: #0A0A0A;
+    --off-white: #F5F4F0;
+    --mid: #2A2A2A;
+    --muted: #6B6B6B;
+    --border: #E2E0DB;
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--black); font-size: 16px; line-height: 1.6; }
+
+  /* NAV */
+  nav { background: var(--black); padding: 18px 48px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .nav-left { display: flex; align-items: center; gap: 20px; }
+  .nav-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.15); }
+  .logo-text { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 20px; color: var(--teal); letter-spacing: -0.5px; }
+  .logo-dot { width: 9px; height: 12px; background: var(--coral); border-radius: 50% 50% 40% 40%; display: inline-block; margin-right: 1px; transform: translateY(-4px); }
+  .ft-logo { display: flex; align-items: center; gap: 7px; }
+  .ft-wordmark { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 13px; color: #fff; letter-spacing: 0.06em; line-height: 1.1; text-transform: uppercase; }
+  .ft-icon { display: flex; flex-direction: column; gap: 2px; }
+  .ft-bar { background: #fff; height: 3px; border-radius: 1px; }
+  .ft-bar:nth-child(1) { width: 18px; }
+  .ft-bar:nth-child(2) { width: 12px; margin-left: 6px; }
+  .ft-bar:nth-child(3) { width: 18px; }
+  .nav-label { font-size: 12px; color: rgba(255,255,255,0.35); font-family: 'Inter', sans-serif; letter-spacing: 0.04em; }
+
+  /* HERO */
+  .hero { background: var(--black); padding: 100px 48px 84px; position: relative; overflow: hidden; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.12em; color: var(--teal); font-weight: 500; text-transform: uppercase; margin-bottom: 24px; }
+  .hero h1 { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(38px, 5.5vw, 68px); line-height: 1.05; color: #fff; max-width: 860px; margin-bottom: 8px; }
+  .hero h1 .teal { color: var(--teal); }
+  .hero h1 .coral { color: var(--coral); }
+  .hero-sub { font-size: 17px; color: rgba(255,255,255,0.5); max-width: 580px; margin-top: 28px; margin-bottom: 44px; line-height: 1.75; }
+  .hero-sub strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+  .hero-cta { display: inline-block; background: var(--teal); color: #fff; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; padding: 15px 32px; border-radius: 8px; text-decoration: none; letter-spacing: 0.02em; margin-bottom: 56px; transition: opacity 0.2s; }
+  .hero-cta:hover { opacity: 0.85; }
+  .hero-stats { display: flex; gap: 48px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 40px; flex-wrap: wrap; }
+  .stat-val { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 30px; color: var(--teal); display: block; line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.08em; }
+  .hero-bg-word { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 210px; color: rgba(255,255,255,0.025); pointer-events: none; user-select: none; white-space: nowrap; }
+
+  /* SECTIONS */
+  .section-wrap { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow { font-size: 11px; letter-spacing: 0.12em; color: var(--teal); text-transform: uppercase; font-weight: 500; margin-bottom: 12px; }
+  h2 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; color: var(--black); margin-bottom: 16px; }
+  .section-intro { font-size: 16px; color: var(--muted); max-width: 660px; line-height: 1.8; margin-bottom: 44px; }
+  .full-divider { height: 1px; background: var(--border); width: 100%; }
+  .dark-section { background: var(--black); }
+  .dark-section .section-wrap h2 { color: #fff; }
+  .dark-section .section-eyebrow { color: var(--teal); }
+  .dark-section .section-intro { color: rgba(255,255,255,0.45); }
+
+  /* EXPOSURE */
+  .exposure-block { background: var(--black); border-radius: 16px; padding: 44px 48px; margin-bottom: 20px; }
+  .exposure-block p { font-size: 19px; color: #fff; font-family: 'Poppins', sans-serif; font-weight: 500; line-height: 1.55; max-width: 720px; }
+  .exposure-block p .teal { color: var(--teal); }
+  .exposure-block p .coral { color: var(--coral); }
+
+  /* DIAGNOSTIC HERO BLOCK */
+  .diag-hero { background: var(--teal); border-radius: 16px; padding: 48px; margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .diag-hero h3 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 26px; color: #fff; line-height: 1.25; margin-bottom: 14px; }
+  .diag-hero p { font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.75; margin-bottom: 20px; }
+  .diag-hero-btn { display: inline-block; background: #fff; color: var(--teal); font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; padding: 13px 26px; border-radius: 7px; text-decoration: none; }
+  .diag-includes { background: rgba(255,255,255,0.15); border-radius: 12px; padding: 28px; }
+  .diag-includes h4 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px; color: rgba(255,255,255,0.9); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .diag-includes ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .diag-includes li { font-size: 14px; color: rgba(255,255,255,0.75); padding-left: 18px; position: relative; line-height: 1.5; }
+  .diag-includes li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); }
+
+  /* GASPE */
+  .gaspe-intro { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+  .gaspe-letter { width: 48px; height: 48px; border-radius: 8px; background: var(--black); display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 20px; color: var(--teal); flex-shrink: 0; }
+  .gaspe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 8px; }
+  .gaspe-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px; }
+  .gaspe-tag { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; background: var(--off-white); color: var(--muted); margin-bottom: 10px; }
+  .gaspe-card.g .gaspe-tag { background: #D5ECE9; color: #1a7a6e; }
+  .gaspe-card.a .gaspe-tag { background: #F9CBC8; color: #a83429; }
+  .gaspe-card.s .gaspe-tag { background: #FBE8C6; color: #9a6010; }
+  .gaspe-card.p .gaspe-tag { background: #E8E4FB; color: #5340b0; }
+  .gaspe-card.e .gaspe-tag { background: #F0F0F0; color: #444; }
+  .gaspe-card h3 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: var(--black); margin-bottom: 8px; line-height: 1.3; }
+  .gaspe-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* PILLARS */
+  .pillars-note { background: var(--black); border-radius: 12px; padding: 28px 32px; margin-bottom: 32px; }
+  .pillars-note p { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+  .pillars-note strong { color: var(--teal); }
+  .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .pillar-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 26px 22px; }
+  .pillar-num { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 12px; color: var(--teal); margin-bottom: 10px; letter-spacing: 0.06em; }
+  .pillar-card h3 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: var(--black); margin-bottom: 8px; line-height: 1.3; }
+  .pillar-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .pillar-card .hook { font-size: 12px; color: var(--coral); font-weight: 500; margin-top: 10px; font-style: italic; }
+
+  /* TIMELINE */
+  .timeline { margin-top: 40px; }
+  .timeline-item { display: grid; grid-template-columns: 160px 1fr; gap: 32px; padding: 32px 0; border-top: 1px solid rgba(255,255,255,0.08); align-items: start; }
+  .timeline-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .tl-label { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; padding-top: 4px; }
+  .tl-phase { font-size: 11px; color: rgba(255,255,255,0.3); font-weight: 400; text-transform: none; letter-spacing: 0; display: block; margin-top: 4px; font-family: 'Inter', sans-serif; }
+  .tl-content h3 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: #fff; margin-bottom: 10px; line-height: 1.3; }
+  .tl-content p { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.75; }
+  .tl-bullets { margin-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+  .tl-bullets li { font-size: 14px; color: rgba(255,255,255,0.45); list-style: none; padding-left: 16px; position: relative; line-height: 1.6; }
+  .tl-bullets li::before { content: ''; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
+
+  /* PACKAGES */
+  .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .pkg-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 32px 26px; position: relative; }
+  .pkg-card.featured { background: var(--black); border: 2px solid var(--teal); }
+  .pkg-featured-badge { position: absolute; top: -12px; left: 26px; background: var(--teal); color: #fff; font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; letter-spacing: 0.04em; }
+  .pkg-name { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 19px; color: var(--black); margin-bottom: 4px; }
+  .pkg-card.featured .pkg-name { color: #fff; }
+  .pkg-price { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 34px; color: var(--teal); line-height: 1; margin: 16px 0 4px; }
+  .pkg-price-label { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .pkg-card.featured .pkg-price-label { color: rgba(255,255,255,0.35); }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .pkg-features li { font-size: 13px; color: var(--muted); padding-left: 18px; position: relative; line-height: 1.5; }
+  .pkg-card.featured .pkg-features li { color: rgba(255,255,255,0.55); }
+  .pkg-features li::before { content: ''; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+
+  /* QUESTIONS */
+  .questions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 40px; }
+  .q-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .q-tag { font-size: 11px; color: var(--teal); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; display: block; }
+  .q-card p { font-size: 14px; color: var(--black); line-height: 1.65; }
+
+  /* TRUTH BOMB */
+  .truth-section { background: var(--black); padding: 80px 0; }
+  .truth-section .section-wrap { }
+  .truth-block { border: 1px solid rgba(238,109,100,0.3); border-radius: 16px; padding: 48px; }
+  .truth-block h2 { color: var(--coral); margin-bottom: 20px; font-size: clamp(24px, 3vw, 36px); }
+  .truth-block p { font-size: 16px; color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 16px; max-width: 720px; }
+  .truth-block p strong { color: rgba(255,255,255,0.85); }
+  .truth-block p:last-child { margin-bottom: 0; }
+
+  /* CTA */
+  .cta-section { background: var(--teal); padding: 80px 48px; text-align: center; }
+  .cta-section h2 { color: #fff; font-size: clamp(26px, 3.5vw, 44px); margin-bottom: 16px; }
+  .cta-section p { color: rgba(255,255,255,0.75); font-size: 16px; max-width: 480px; margin: 0 auto 36px; line-height: 1.75; }
+  .cta-btn { display: inline-block; background: var(--black); color: #fff; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; padding: 16px 36px; border-radius: 8px; text-decoration: none; }
+
+  /* FOOTER */
+  footer { background: var(--black); padding: 28px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.25); }
+  .footer-logos { display: flex; align-items: center; gap: 16px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-label { display: none; }
+    .hero { padding: 60px 24px 48px; }
+    .hero-bg-word { display: none; }
+    .hero-stats { gap: 24px; }
+    .section-wrap { padding: 56px 24px; }
+    .diag-hero { grid-template-columns: 1fr; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .questions-grid { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+    .cta-section { padding: 60px 24px; }
+    footer { padding: 24px 20px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <div class="ft-logo">
+      <div class="ft-icon">
+        <div class="ft-bar"></div>
+        <div class="ft-bar"></div>
+        <div class="ft-bar"></div>
+      </div>
+      <div class="ft-wordmark">FAST<br>TRACK</div>
+    </div>
+    <div class="nav-divider"></div>
+    <div style="display:flex;align-items:center;">
+      <span class="logo-dot"></span><span class="logo-text">innovenna</span>
+    </div>
+  </div>
+  <span class="nav-label">LinkedIn Authority Strategy · Prepared for Christo Popov</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-word">innovenna</div>
+  <p class="hero-eyebrow">Innovenna × Fast Track Europe</p>
+  <h1>You've built<br><span class="teal">500 clients.<br>25 countries.</span><br><span class="coral">LinkedIn has heard of you.<br>You're not capitalising on it.</span></h1>
+  <p class="hero-sub">12 years of methodology so intrinsic your clients can't imagine working without it. Clients who stayed and referred because you consistently delivered. <strong>That's the exposure gap.</strong> And it's costing you the next 500 clients who are on LinkedIn right now, looking for exactly what you offer, not finding you.</p>
+  <a href="#diagnostic" class="hero-cta">Start with the diagnostic →</a>
+  <div class="hero-stats">
+    <div><span class="stat-val">33k</span><span class="stat-label">Current followers</span></div>
+    <div><span class="stat-val">200k</span><span class="stat-label">Target followers</span></div>
+    <div><span class="stat-val">25</span><span class="stat-label">Countries</span></div>
+    <div><span class="stat-val">500+</span><span class="stat-label">Clients — referral & word of mouth</span></div>
+  </div>
+</div>
+
+<!-- SITUATION -->
+<div style="background:var(--off-white);">
+  <div class="section-wrap">
+    <p class="section-eyebrow">The situation</p>
+    <h2>This isn't a marketing challenge.<br>It's a positioning + reach challenge.</h2>
+    <div class="exposure-block">
+      <p>Fast Track has built something rare: <span class="teal">500+ clients across 25 countries,</span> 12 years of C-suite relationships and zero marketing infrastructure. Word of mouth carried you this far. That's a signal of quality. But the world is digitalising. Your future clients are global. And right now they're on LinkedIn, looking for exactly what you offer, <span class="coral">not finding you.</span></p>
+    </div>
+    <p class="section-intro" style="margin-top:20px;margin-bottom:0;">The July website relaunch is the forcing function. The window between now and then is where we build the authority that makes the launch land. Before we build anything we need to understand the full picture. That starts with the diagnostic.</p>
+  </div>
+</div>
+
+<!-- DIAGNOSTIC -->
+<div class="full-divider"></div>
+<div style="background:var(--off-white);" id="diagnostic">
+  <div class="section-wrap">
+    <p class="section-eyebrow">Where we start</p>
+    <h2>The diagnostic: before we commit to anything.</h2>
+    <p class="section-intro">You don't know us yet. And you should see what we can do before signing anything. The diagnostic is the smartest first move for both of us. Every client who's gone through it has told us they got more value than they expected. That's not a sales line. It's what happens when someone actually goes deep.</p>
+    <div class="diag-hero">
+      <div class="diag-text">
+        <h3>A deep dive into your world. Before we build anything.</h3>
+        <p>We audit your LinkedIn profile and Fast Track's company page alongside 6 competitor and peer profiles. We map exactly where authority is being lost. What your ICP finds (or doesn't find) when they look you up. And the precise gap between where you are and where you need to be.</p>
+        <p>You come out with a clear picture of your exposure gap, a content positioning assessment and an honest view of what it actually takes to reach 200k with the right audience. Not a pitch. A diagnosis.</p>
+        <a href="https://cal.com/lowenna-edwards-7sxauq/linkedin-diagnostic-session" class="diag-hero-btn">Book your diagnostic →</a>
+      </div>
+      <div class="diag-includes">
+        <h4>What's included</h4>
+        <ul>
+          <li>Full audit: Christo's personal LinkedIn profile</li>
+          <li>Fast Track company page analysis</li>
+          <li>6 competitor / peer profile benchmarks</li>
+          <li>ICP visibility gap report</li>
+          <li>Content tone and positioning assessment</li>
+          <li>Video archive review. Identifying your highest-leverage content</li>
+          <li>Clear, honest recommended next steps</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GASPE FRAMEWORK -->
+<div class="full-divider"></div>
+<div style="background:var(--off-white);">
+  <div class="section-wrap">
+    <p class="section-eyebrow">The Innovenna framework</p>
+    <h2>The GASPE framework. How we shape your narrative.</h2>
+    <p class="section-intro">We don't just post content. We engineer a narrative. The GASPE framework has two sides. The assessment side tells us who you are and where you stand. The execution side shapes every post we put out. 4–5 posts per week rotate across these content types. Each one doing a different job.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;">
+      <div style="background:var(--black);border-radius:12px;padding:24px 28px;">
+        <p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:10px;">Assessment side</p>
+        <p style="font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;color:#fff;margin-bottom:8px;">Who you are and where the gap is</p>
+        <p style="font-size:14px;color:rgba(255,255,255,0.45);line-height:1.7;">Before we write a single post we audit your profile your competitors and your ICP. This tells us exactly how to position your narrative and which content types will land hardest with your audience.</p>
+      </div>
+      <div style="background:var(--black);border-radius:12px;padding:24px 28px;">
+        <p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--coral);font-weight:500;margin-bottom:10px;">Execution side</p>
+        <p style="font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;color:#fff;margin-bottom:8px;">How we build the narrative week by week</p>
+        <p style="font-size:14px;color:rgba(255,255,255,0.45);line-height:1.7;">Five content types in rotation. Each post has a job. Build authority. Drive growth. Start conversations. Prove value. Show the whole person. Nothing random. Nothing fluffy.</p>
+      </div>
+    </div>
+    <div class="gaspe-grid">
+      <div class="gaspe-card g">
+        <div class="gaspe-tag">G: Growth</div>
+        <h3>The market perspective</h3>
+        <p>Trends, emerging markets, the macro picture. Why the world needs what Fast Track offers. Why now. This is what makes CEOs in developing economies pay attention.</p>
+      </div>
+      <div class="gaspe-card a">
+        <div class="gaspe-tag">A: Authoritative</div>
+        <h3>Your four pillars</h3>
+        <p>The deep expertise content. Execution, leadership, strategy, process. Extracted from 200+ talks and 12 years of methodology. This is where the trust is built.</p>
+      </div>
+      <div class="gaspe-card s">
+        <div class="gaspe-tag">S: Sales</div>
+        <h3>Proof, not pitch</h3>
+        <p>Case studies, client outcomes, transformation stories. The content that moves a warm follower into a conversation. Specific real and credible. Never generic.</p>
+      </div>
+      <div class="gaspe-card p">
+        <div class="gaspe-tag">P: Personal</div>
+        <h3>The whole CEO</h3>
+        <p>The philosophy behind the business. Lean teams. Health as wealth. The Keynesian approach to leadership. The content that makes people want to work with you, not just buy from you.</p>
+      </div>
+      <div class="gaspe-card e">
+        <div class="gaspe-tag">E: Education &amp; Engagement</div>
+        <h3>Frameworks that prove value</h3>
+        <p>Your methodologies made visible. Frameworks. Step-by-step thinking. The intellectual content that makes your ICP realise you have something they can't get anywhere else. Deliberately shareable. Designed to drive reposts by the exact people you want following you.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTHORITATIVE PILLARS -->
+<div class="full-divider"></div>
+<div style="background:var(--off-white);">
+  <div class="section-wrap">
+    <p class="section-eyebrow">Personal brand + authoritative content</p>
+    <h2>Four pillars that make C-suite CEOs stop scrolling.</h2>
+    <div class="pillars-note">
+      <p>Your voice is already fully formed: <strong>direct, brutal, no apology.</strong> That's not a liability. In a sea of polished, safe LinkedIn content, it's the rarest thing on the platform. These four pillars extract the intellectual IP you already have and turn it into content that makes ambitious CEOs feel like you're reading their mind.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-num">Pillar 01</div>
+        <h3>Execution is the only strategy that matters</h3>
+        <p>Every company has a strategy. Almost none of them execute it. You've built 500+ client relationships on this truth. The content: real decisions, brutal post-mortems, zero tolerance for plans that stay on paper.</p>
+        <p class="hook">"Your strategy deck is fiction. Here's how to make it real."</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">Pillar 02</div>
+        <h3>The CEO you never see in the business books</h3>
+        <p>Self-confidence, intellectual humility, knowing when you're wrong. The mental game of running a company across 25 countries. Not what Harvard taught. What 20 years of doing it actually looked like.</p>
+        <p class="hook">"The most dangerous CEO in the room is the one who stopped learning."</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">Pillar 03</div>
+        <h3>Why most growth strategies are wrong from the start</h3>
+        <p>Scenario planning. The discipline of saying no. Predicting before planning. Drawing from Shell, McKinsey and 12 years of watching companies chase the wrong things at speed.</p>
+        <p class="hook">"The best strategy you'll ever write starts with three words: what if not."</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">Pillar 04</div>
+        <h3>Routine isn't boring. It's freedom.</h3>
+        <p>Habits, systems, the process obsession that separates good companies from great ones. Why "inspiration" is a trap for amateurs. The content that resonates with every ambitious CEO who's tired of motivation culture.</p>
+        <p class="hook">"Stop looking for motivation. Build a system that doesn't need it."</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP - DARK -->
+<div class="dark-section">
+  <div class="section-wrap">
+    <p class="section-eyebrow">The 13-month roadmap</p>
+    <h2>Authority first. Leads follow.<br>This is the only order that works.</h2>
+    <p class="section-intro">After the diagnostic, this is the plan. One ICP segment per quarter. No scatter. No chasing vanity metrics. We build the right audience once and we build it properly.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-label">Month 1<span class="tl-phase">Onboarding</span></div>
+        <div class="tl-content">
+          <h3>Nothing publishes. Everything is built.</h3>
+          <p>Profile optimisation. ICP definition. Sales Navigator lists. Content calendar. Tone-of-voice guide that captures exactly how you think and speak. Lead magnet and signature framework identified from your archive. All approved by you before anything goes live. One round of edits. No committees.</p>
+          <ul class="tl-bullets">
+            <li>Christo's profile + Fast Track company page optimised</li>
+            <li>ICP mapping: C-suite CEOs in emerging markets + MBA-level grads</li>
+            <li>Sales Navigator lists built for target market #1</li>
+            <li>Full content strategy. GASPE rotation. Calendar ready for approval</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-label">Months 2–4<span class="tl-phase">Authority build</span></div>
+        <div class="tl-content">
+          <h3>Turn 12 years of IP into a content engine.</h3>
+          <p>200+ talks. 200 videos. 100+ methodology snapshots. Most people spend years building what you already have. We repurpose it. The metric we care about is not likes. It's <strong style="color:#fff;">reposts by C-suite profiles.</strong> That's what grows the right audience and tells the algorithm this content matters to the people who matter.</p>
+          <ul class="tl-bullets">
+            <li>4–5 posts per week across the GASPE rotation</li>
+            <li>Video clipping and repurposing from your existing archive</li>
+            <li>Safe, approvable outreach to ICP segment #1</li>
+            <li>YPO and existing network leveraged for early repost momentum</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-label">Month 4–5<span class="tl-phase">Newsletter launch</span></div>
+        <div class="tl-content">
+          <h3>A direct line to the CEOs you actually want.</h3>
+          <p>CEOs in developing and emerging markets don't need more generic Western business advice. They need someone who has operated at scale, understands the terrain and speaks plainly. We launch a newsletter built specifically for this audience. High intrinsic value. No filler. No corporate polish. A direct line from your thinking to their inbox.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-label">Month 5–7<span class="tl-phase">Website amplification</span></div>
+        <div class="tl-content">
+          <h3>July relaunch. Into a warm audience.</h3>
+          <p>By this point Christo's profile has momentum. The Fast Track company page is activated and the product campaign begins. The digital product suite launches into an audience that already knows who you are and what you stand for. Not cold. Not blind. Warm, qualified, and ready.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-label">Month 7–13<span class="tl-phase">Lead generation</span></div>
+        <div class="tl-content">
+          <h3>Authority converts to revenue.</h3>
+          <p>The audience is warm. The trust is built. Now we add deliberate conversion mechanisms. Inbound is already happening by this point. We make it consistent and measurable. This is the phase where the investment pays back.</p>
+          <ul class="tl-bullets">
+            <li>Conversion content with clear access routes to Fast Track's services</li>
+            <li>Monthly performance reviews: follower growth, repost rate, ICP engagement</li>
+            <li>Growth package: 10% of closed sales attributed to the programme</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<div style="background:var(--off-white);">
+  <div class="section-wrap">
+    <p class="section-eyebrow">Packages</p>
+    <h2>What working together looks like.</h2>
+    <p class="section-intro">All packages include the full onboarding month: profile optimisation, content preparation, collateral, ICP list-building and strategy. Before the clock starts on execution. Branding, web design and community management scoped separately.</p>
+    <div class="packages-grid">
+      <div class="pkg-card">
+        <div class="pkg-name">Foundations</div>
+        <div class="pkg-price">£999</div>
+        <div class="pkg-price-label">per month</div>
+        <ul class="pkg-features">
+          <li>Profile optimisation (personal + company)</li>
+          <li>Content strategy & tone-of-voice guide</li>
+          <li>ICP definition & Sales Navigator list</li>
+          <li>Monthly content calendar</li>
+          <li>Full approval flow</li>
+          <li>Monthly performance review</li>
+        </ul>
+      </div>
+      <div class="pkg-card featured">
+        <div class="pkg-featured-badge">Recommended</div>
+        <div class="pkg-name">Impact</div>
+        <div class="pkg-price">£1,999</div>
+        <div class="pkg-price-label">per month</div>
+        <ul class="pkg-features">
+          <li>Everything in Foundations</li>
+          <li>Full GASPE content rotation (4–5 posts/week)</li>
+          <li>Video repurposing from your archive</li>
+          <li>Newsletter strategy & production</li>
+          <li>ICP outreach & connection campaign</li>
+          <li>Repost amplification strategy</li>
+          <li>Quarterly ICP segment rotation</li>
+          <li>Product campaign from month 5</li>
+        </ul>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">Growth</div>
+        <div class="pkg-price">£2,999</div>
+        <div class="pkg-price-label">per month + 10% closed sales</div>
+        <ul class="pkg-features">
+          <li>Everything in Impact</li>
+          <li>Full lead generation layer from month 7</li>
+          <li>Conversion content & access route strategy</li>
+          <li>Revenue attribution tracking</li>
+          <li>We're invested in your results. Not just your retainer</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTIONS -->
+<div class="full-divider"></div>
+<div style="background:var(--off-white);">
+  <div class="section-wrap">
+    <p class="section-eyebrow">Before the full plan</p>
+    <h2>What we need to understand.</h2>
+    <p class="section-intro">To build a strategy that actually fits how Fast Track works we need answers to these. No generic plans here. The diagnostic will surface most of them. Some we'll need directly from you.</p>
+    <div class="questions-grid">
+      <div class="q-card">
+        <span class="q-tag">Digital products</span>
+        <p>What does digitalising the products actually look like? Course-based? Community? Individual product sales? Is a community being built around it? That's another powerful brand awareness channel.</p>
+      </div>
+      <div class="q-card">
+        <span class="q-tag">Services & sales model</span>
+        <p>How do you currently work with clients? LTV, customer lifecycle, how Fast Track scales? What are the core offerings? We need to understand the product to build content that converts. Not just content that gets seen.</p>
+      </div>
+      <div class="q-card">
+        <span class="q-tag">Case studies</span>
+        <p>Do you have client outcomes or transformation data we can use? Specific, real, credible results are the most powerful content available. If they exist, they anchor everything.</p>
+      </div>
+      <div class="q-card">
+        <span class="q-tag">LinkedIn connections</span>
+        <p>How many connections do you currently have? (We can only see your public follower count.) This shapes the entire outreach strategy. Connections and followers operate differently and require different approaches.</p>
+      </div>
+      <div class="q-card">
+        <span class="q-tag">Sales Navigator</span>
+        <p>Do you have a Sales Navigator account? If not, it's something we'd strongly recommend. It's the infrastructure that makes precise ICP outreach possible at scale. Without it we're working with one hand tied.</p>
+      </div>
+      <div class="q-card">
+        <span class="q-tag">MBA student angle</span>
+        <p>What role do you want this audience to play? Future clients in 5–10 years? Or MBAs already advising or joining businesses where they could introduce Fast Track now? The answer changes the strategy significantly.</p>
+      </div>
+      <div class="q-card" style="border-left: 3px solid var(--teal);">
+        <span class="q-tag">LinkedIn: current usage</span>
+        <p>Are you currently posting or engaging or running any outreach on LinkedIn? Have you ever used it for business development? What worked and what didn't? We need to understand what we're building on before we build anything.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUTH BOMB -->
+<div class="truth-section">
+  <div class="section-wrap">
+    <div class="truth-block">
+      <h2>Let's be straight about 200k followers.</h2>
+      <p>If your target is 200k followers in 5 months and anyone tells you they can get you there with your ideal ICP <strong>they are lying to you.</strong></p>
+      <p>It takes time to grow a bad network. It takes longer to grow a great one. The difference between 200k followers who are C-suite CEOs in your exact target markets and 200k followers who are nobody in particular is everything. One converts to revenue. The other is a vanity number.</p>
+      <p>The 13-month organic path builds something real: a warm, qualified, engaged audience who know who you are before they ever speak to you. If you need to move faster, paid amplification is on the table once the content is landing. That requires a meaningful ads budget on top of the programme. <strong>We'll give you an honest view of both options. Not the one that sounds better.</strong></p>
+      <p>That's what the diagnostic is for. It tells you exactly where you stand, what the realistic path to 200k looks like for your specific ICP and what it will actually take. No inflated promises. No wasted time.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Ready to close the exposure gap?</h2>
+  <p>Start with the diagnostic. See the quality of the work before committing to anything. That's the right way to do this.</p>
+  <a href="https://cal.com/lowenna-edwards-7sxauq/linkedin-diagnostic-session" class="cta-btn">Book your diagnostic →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logos">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="logo-dot" style="background:var(--coral);"></span>
+      <span class="logo-text" style="font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;color:var(--teal);">innovenna</span>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(255,255,255,0.12);"></div>
+    <div class="ft-logo">
+      <div class="ft-icon"><div class="ft-bar"></div><div class="ft-bar"></div><div class="ft-bar"></div></div>
+      <div class="ft-wordmark" style="font-size:11px;">FAST<br>TRACK</div>
+    </div>
+  </div>
+  <p>Prepared for Christo Popov · Fast Track Europe · June 2026</p>
+  <p style="color:rgba(255,255,255,0.15);font-size:12px;">Be Excellent. Be Visible. Be Chosen.</p>
+</footer>
+
+</body>
+</html>
